@@ -1,0 +1,7 @@
+Total Arrivals = SUM(tourism[Arrivals])
+Total Revenue = SUM(tourism[Revenue_USD])
+Avg Spend = DIVIDE([Total Revenue],[Total Arrivals])
+Arrivals YoY % = VAR Prev=CALCULATE([Total Arrivals],SAMEPERIODLASTYEAR('Date'[Date]))
+RETURN DIVIDE([Total Arrivals]-Prev,Prev)
+Trekking Share % = DIVIDE(SUM(tourism[Trekking_Permits]),[Total Arrivals])
+Peak Month Arrivals = MAXX(VALUES('Date'[Month]),[Total Arrivals])

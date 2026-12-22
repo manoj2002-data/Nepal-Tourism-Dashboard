@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nepal Tourism Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><style>body{font-family:system-ui;max-width:1050px;margin:30px auto;padding:20px}.cards{display:flex;gap:14px;flex-wrap:wrap}.card{flex:1;min-width:190px;background:#052e22;color:#fff;padding:20px;border-radius:14px;text-align:center}.card b{font-size:28px;color:#f5d98b}canvas{max-height:340px;margin:20px 0}</style></head><body>
+<h1>🇳🇵 Nepal Tourism Dashboard</h1><p>Track seasonal international arrivals, trekking demand, and regional tourism revenue.<br>Made by Manoj Chaudhary | Power BI • DAX • Excel • SQL</p>
+<div class="cards"><div class="card">Arrivals 2025<br><b>1,197,025</b></div><div class="card">Revenue 2025<br><b>$0.95B</b></div><div class="card">Peak Season<br><b>Oct-Nov</b></div><div class="card">Top Region<br><b>Kathmandu</b></div></div>
+<h2>Arrivals by Year (COVID drop & recovery)</h2><canvas id="c1"></canvas>
+<h2>Seasonality (Avg 2023-2025)</h2><canvas id="c2"></canvas>
+<h2>Arrivals by Region 2025</h2><canvas id="c3"></canvas>
+<h2>Key Findings</h2><ul><li>Arrivals collapsed 2020-21, recovered by 2024, exceeded pre-COVID in 2025</li><li>Peak months Oct-Nov and Mar-Apr, monsoon low Jun-Aug</li><li>Kathmandu Valley 38% share, Pokhara second</li><li>Trekking demand concentrated in Everest, Annapurna, Pokhara</li></ul>
+<script>
+new Chart(c1,{type:'bar',data:{labels:[2019, 2020, 2021, 2022, 2023, 2024, 2025],datasets:[{label:'Arrivals',data:[1025085, 230054, 185044, 618776, 940616, 1099056, 1197025]}]}});
+new Chart(c2,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Avg Arrivals',data:[12103, 13181, 19118, 19346, 15536, 10118, 8909, 10305, 15444, 21550, 20239, 13967]}]}});
+new Chart(c3,{type:'doughnut',data:{labels:['Kathmandu Valley', 'Pokhara/Gandaki', 'Everest/Khumbu', 'Annapurna', 'Chitwan', 'Lumbini'],datasets:[{data:[456195, 263781, 139170, 130906, 110632, 96341]}]}});
+</script></body></html>
